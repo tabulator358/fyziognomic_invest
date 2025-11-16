@@ -1,0 +1,335 @@
+{
+  "AXP": {
+    "startPrice": 32.26092529296875,
+    "endPrice": 60.2408447265625,
+    "startDate": "2001-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 86.73005866850309,
+    "company": "American Express",
+    "ceo": "Kenneth Chenault"
+  },
+  "CFC": {
+    "startPrice": 15.0,
+    "endPrice": 114.0,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2008-07-01T00:00:00",
+    "performance": 660.0,
+    "company": "Countrywide Financial",
+    "ceo": "Angelo Mozilo"
+  },
+  "WFC": {
+    "startPrice": 21.356191635131836,
+    "endPrice": 40.98921203613281,
+    "startDate": "2007-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 91.93128033513162,
+    "company": "Wells Fargo",
+    "ceo": "John Stumpf"
+  },
+  "BAC": {
+    "startPrice": 14.955093383789062,
+    "endPrice": 11.741262435913086,
+    "startDate": "2001-04-25T00:00:00",
+    "endDate": "2009-12-31T00:00:00",
+    "performance": -21.489875491915598,
+    "company": "Bank of America",
+    "ceo": "Kenneth Lewis"
+  },
+  "JPM": {
+    "startPrice": 23.564910888671875,
+    "endPrice": 50.38148880004883,
+    "startDate": "2005-12-31T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 113.79876647133098,
+    "company": "JPMorgan Chase",
+    "ceo": "James Dimon"
+  },
+  "C": {
+    "startPrice": 233.07022094726562,
+    "endPrice": 27.690492630004883,
+    "startDate": "2007-12-11T00:00:00",
+    "endDate": "2012-10-16T00:00:00",
+    "performance": -88.11924898965529,
+    "company": "Citigroup",
+    "ceo": "Vikram Pandit"
+  },
+  "GS": {
+    "startPrice": 110.91226959228516,
+    "endPrice": 147.60906982421875,
+    "startDate": "2006-05-31T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 33.08633063486256,
+    "company": "Goldman Sachs",
+    "ceo": "Lloyd Blankfein"
+  },
+  "AIG": {
+    "startPrice": 853.849609375,
+    "endPrice": 768.9733276367188,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2005-03-14T00:00:00",
+    "performance": -9.940425199750212,
+    "company": "AIG",
+    "ceo": "Maurice Greenberg"
+  },
+  "ALL": {
+    "startPrice": 12.890131950378418,
+    "endPrice": 33.88368225097656,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2008-01-01T00:00:00",
+    "performance": 162.8652862625028,
+    "company": "Allstate",
+    "ceo": "Edward Liddy"
+  },
+  "XOM": {
+    "startPrice": 28.70648765563965,
+    "endPrice": 50.741493225097656,
+    "startDate": "2006-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 76.75967131119586,
+    "company": "ExxonMobil",
+    "ceo": "Rex Tillerson"
+  },
+  "CVX": {
+    "startPrice": 41.03132247924805,
+    "endPrice": 59.302085876464844,
+    "startDate": "2010-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 44.528819187968885,
+    "company": "Chevron",
+    "ceo": "John Watson"
+  },
+  "COP": {
+    "startPrice": 12.35783863067627,
+    "endPrice": 35.588714599609375,
+    "startDate": "2004-01-01T00:00:00",
+    "endDate": "2012-05-01T00:00:00",
+    "performance": 187.98494350999485,
+    "company": "ConocoPhillips",
+    "ceo": "James Mulva"
+  },
+  "HD": {
+    "startPrice": 25.51641273498535,
+    "endPrice": 75.46315002441406,
+    "startDate": "2007-01-03T00:00:00",
+    "endDate": "2014-11-01T00:00:00",
+    "performance": 195.7435702587893,
+    "company": "Home Depot",
+    "ceo": "Frank Blake"
+  },
+  "F": {
+    "startPrice": 4.315296649932861,
+    "endPrice": 9.403748512268066,
+    "startDate": "2006-09-05T00:00:00",
+    "endDate": "2014-07-01T00:00:00",
+    "performance": 117.91661790886086,
+    "company": "Ford Motor",
+    "ceo": "Alan Mulally"
+  },
+  "MAT": {
+    "startPrice": 6.705194473266602,
+    "endPrice": 21.323976516723633,
+    "startDate": "2000-05-01T00:00:00",
+    "endDate": "2011-12-31T00:00:00",
+    "performance": 218.02174570389647,
+    "company": "Mattel",
+    "ceo": "Robert Eckert"
+  },
+  "PG": {
+    "startPrice": 32.18003845214844,
+    "endPrice": 55.262351989746094,
+    "startDate": "2009-07-01T00:00:00",
+    "endDate": "2013-05-23T00:00:00",
+    "performance": 71.72866984581434,
+    "company": "Procter & Gamble",
+    "ceo": "Robert McDonald"
+  },
+  "UL": {
+    "startPrice": 12.786519050598145,
+    "endPrice": 30.809162139892578,
+    "startDate": "2009-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 140.95034792484313,
+    "company": "Unilever",
+    "ceo": "Paul Polman"
+  },
+  "PEP": {
+    "startPrice": 26.035282135009766,
+    "endPrice": 37.05504608154297,
+    "startDate": "2001-01-01T00:00:00",
+    "endDate": "2006-10-01T00:00:00",
+    "performance": 42.32627051778661,
+    "company": "PepsiCo",
+    "ceo": "Steven Reinemund"
+  },
+  "KO": {
+    "startPrice": 14.93593978881836,
+    "endPrice": 31.594045639038086,
+    "startDate": "2008-07-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 111.53034951768251,
+    "company": "Coca-Cola",
+    "ceo": "Muhtar Kent"
+  },
+  "MCD": {
+    "startPrice": 16.51667022705078,
+    "endPrice": 62.12240982055664,
+    "startDate": "2004-11-01T00:00:00",
+    "endDate": "2012-06-30T00:00:00",
+    "performance": 276.11945365848254,
+    "company": "McDonald's",
+    "ceo": "James Skinner"
+  },
+  "IBM": {
+    "startPrice": 104.86101531982422,
+    "endPrice": 86.04627227783203,
+    "startDate": "2012-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": -17.942552801541698,
+    "company": "IBM",
+    "ceo": "Virginia Rometty"
+  },
+  "HPQ": {
+    "startPrice": 6.805338382720947,
+    "endPrice": 8.606156349182129,
+    "startDate": "2011-09-22T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 26.461843117655064,
+    "company": "Hewlett-Packard",
+    "ceo": "Meg Whitman"
+  },
+  "MSFT": {
+    "startPrice": 32.99059295654297,
+    "endPrice": 30.215532302856445,
+    "startDate": "2000-01-13T00:00:00",
+    "endDate": "2014-02-04T00:00:00",
+    "performance": -8.411672555694851,
+    "company": "Microsoft",
+    "ceo": "Steve Ballmer"
+  },
+  "GE": {
+    "startPrice": 104.80609130859375,
+    "endPrice": 132.06689453125,
+    "startDate": "2001-09-07T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 26.010704990789936,
+    "company": "General Electric",
+    "ceo": "Jeffrey Immelt"
+  },
+  "BA": {
+    "startPrice": 26.17995262145996,
+    "endPrice": 41.00142288208008,
+    "startDate": "2003-12-01T00:00:00",
+    "endDate": "2005-03-07T00:00:00",
+    "performance": 56.613816208631384,
+    "company": "Boeing",
+    "ceo": "Harry Stonecipher"
+  },
+  "PFE": {
+    "startPrice": 8.657085418701172,
+    "endPrice": 19.898591995239258,
+    "startDate": "2010-12-05T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 129.85324774841663,
+    "company": "Pfizer",
+    "ceo": "Ian Read"
+  },
+  "MRK": {
+    "startPrice": 21.122140884399414,
+    "endPrice": 37.31765365600586,
+    "startDate": "2011-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 76.67552669136998,
+    "company": "Merck",
+    "ceo": "Kenneth Frazier"
+  },
+  "NVS": {
+    "startPrice": 14.821093559265137,
+    "endPrice": 26.916099548339844,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2010-01-01T00:00:00",
+    "performance": 81.60670426045408,
+    "company": "Novartis",
+    "ceo": "Daniel Vasella"
+  },
+  "ABT": {
+    "startPrice": 8.439085960388184,
+    "endPrice": 37.19949722290039,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 340.8000747653159,
+    "company": "Abbott Laboratories",
+    "ceo": "Miles White"
+  },
+  "JNJ": {
+    "startPrice": 44.07563781738281,
+    "endPrice": 78.36616516113281,
+    "startDate": "2012-04-26T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 77.79927652056868,
+    "company": "Johnson & Johnson",
+    "ceo": "Alex Gorsky"
+  },
+  "CSCO": {
+    "startPrice": 34.8431396484375,
+    "endPrice": 20.558395385742188,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2015-07-26T00:00:00",
+    "performance": -40.997293604498395,
+    "company": "Cisco Systems",
+    "ceo": "John Chambers"
+  },
+  "INTC": {
+    "startPrice": 17.46702003479004,
+    "endPrice": 27.226320266723633,
+    "startDate": "2013-05-16T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 55.872725928609746,
+    "company": "Intel",
+    "ceo": "Brian Krzanich"
+  },
+  "T": {
+    "startPrice": 4.482717037200928,
+    "endPrice": 8.16922378540039,
+    "startDate": "2004-11-18T00:00:00",
+    "endDate": "2007-06-01T00:00:00",
+    "performance": 82.23822109685001,
+    "company": "AT&T",
+    "ceo": "Edward Whitacre Jr."
+  },
+  "VZ": {
+    "startPrice": 17.485321044921875,
+    "endPrice": 27.429555892944336,
+    "startDate": "2011-08-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 56.87190313792087,
+    "company": "Verizon",
+    "ceo": "Lowell McAdam"
+  },
+  "DAL": {
+    "startPrice": 14.586370468139648,
+    "endPrice": 44.81686782836914,
+    "startDate": "2007-09-01T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 207.2516766680279,
+    "company": "Delta Air Lines",
+    "ceo": "Richard Anderson"
+  },
+  "LUV": {
+    "startPrice": 12.663779258728027,
+    "endPrice": 38.451255798339844,
+    "startDate": "2004-07-15T00:00:00",
+    "endDate": "2015-12-31T00:00:00",
+    "performance": 203.63175962530127,
+    "company": "Southwest Airlines",
+    "ceo": "Gary Kelly"
+  },
+  "DIS": {
+    "startPrice": 22.260570526123047,
+    "endPrice": 19.27045440673828,
+    "startDate": "2000-01-01T00:00:00",
+    "endDate": "2005-10-01T00:00:00",
+    "performance": -13.432342697038374,
+    "company": "The Walt Disney Company",
+    "ceo": "Michael Eisner"
+  }
+}

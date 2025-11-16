@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testy - Fyziognomic Invest</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .test-result.pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-result.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-result.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .summary {
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .summary.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .summary.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Testy - Fyziognomic Invest</h1>
+    
+    <div class="test-section">
+        <button onclick="runAllTests()">▶️ Spustit všechny testy</button>
+        <button onclick="testCSVParsing()">📄 Test CSV Parsing</button>
+        <button onclick="testDataLoading()">📊 Test Načítání Dat</button>
+        <button onclick="testCalculations()">🔢 Test Výpočtů</button>
+    </div>
+
+    <div id="test-results"></div>
+
+    <script>
+        let testResults = {
+            passed: 0,
+            failed: 0,
+            total: 0
+        };
+
+        function log(message, type = 'info') {
+            const resultsDiv = document.getElementById('test-results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.textContent = message;
+            resultsDiv.appendChild(div);
+        }
+
+        function assert(condition, message) {
+            testResults.total++;
+            if (condition) {
+                testResults.passed++;
+                log(`✅ PASS: ${message}`, 'pass');
+                return true;
+            } else {
+                testResults.failed++;
+                log(`❌ FAIL: ${message}`, 'fail');
+                return false;
+            }
+        }
+
+        function testCSVParsing() {
+            document.getElementById('test-results').innerHTML = '';
+            testResults = { passed: 0, failed: 0, total: 0 };
+            log('📄 Testování CSV Parsing...', 'info');
+
+            // Test 1: Jednoduchý řádek
+            const simpleLine = 'John Doe,Company Inc,ABC,2000-01-01,2001-01-01,Tech,https://wiki.com,Notes';
+            const simpleFields = parseCSVLine(simpleLine);
+            assert(simpleFields.length === 8, 'Jednoduchý řádek má 8 polí');
+
+            // Test 2: Řádek s čárkou v hodnotě (v uvozovkách)
+            const quotedLine = 'John Doe,"Company, Inc",ABC,2000-01-01,2001-01-01,Tech,https://wiki.com,Notes';
+            const quotedFields = parseCSVLine(quotedLine);
+            assert(quotedFields.length === 8, 'Řádek s uvozovkami má 8 polí');
+            assert(quotedFields[1] === 'Company, Inc', 'Hodnota s čárkou je správně parsována');
+
+            // Test 3: Procter & Gamble (bez uvozovek, ale s &)
+            const pgLine = 'A.G. Lafley,Procter & Gamble,PG,2000-06-01,2009-12-31,Consumer Goods,https://en.wikipedia.org/wiki/A._G._Lafley,Check Wikimedia Commons';
+            const pgFields = parseCSVLine(pgLine);
+            assert(pgFields.length === 8, 'Procter & Gamble řádek má 8 polí');
+            assert(pgFields[1] === 'Procter & Gamble', 'Procter & Gamble je správně parsováno');
+
+            // Test 4: Prázdný řádek
+            const emptyLine = '';
+            const emptyFields = parseCSVLine(emptyLine);
+            assert(emptyFields.length === 1 && emptyFields[0] === '', 'Prázdný řádek vrací prázdné pole');
+
+            showSummary();
+        }
+
+        async function testDataLoading() {
+            document.getElementById('test-results').innerHTML = '';
+            testResults = { passed: 0, failed: 0, total: 0 };
+            log('📊 Testování načítání dat...', 'info');
+
+            try {
+                // Test 1: Načtení CEO data
+                const ceoResponse = await fetch('ceos_data.csv');
+                assert(ceoResponse.ok, 'CEO CSV soubor existuje a je dostupný');
+                
+                const ceoText = await ceoResponse.text();
+                assert(ceoText.length > 0, 'CEO CSV obsahuje data');
+                
+                const ceoLines = ceoText.split('\n');
+                assert(ceoLines.length > 1, 'CEO CSV má alespoň header a jeden řádek');
+
+                // Test 2: Načtení daily prices
+                const pricesResponse = await fetch('daily_prices_2000_2015.csv');
+                assert(pricesResponse.ok, 'Daily prices CSV soubor existuje a je dostupný');
+                
+                const pricesText = await pricesResponse.text();
+                assert(pricesText.length > 0, 'Daily prices CSV obsahuje data');
+                
+                const priceLines = pricesText.split('\n');
+                assert(priceLines.length > 1, 'Daily prices CSV má alespoň header a jeden řádek');
+
+                // Test 3: Parsování CEO data
+                const headerLine = ceoLines[0];
+                const expectedHeaders = ['CEO Name', 'Company', 'Ticker', 'Start Date', 'End Date', 'Sector', 'Wikipedia Link', 'Photo Notes'];
+                const actualHeaders = parseCSVLine(headerLine);
+                assert(actualHeaders.length === 8, 'CEO CSV header má 8 sloupců');
+
+                // Test 4: Kontrola fotografií
+                const photoCount = await countAvailablePhotos();
+                log(`📸 Dostupné fotografie: ${photoCount}`, 'info');
+                assert(photoCount > 0, 'Alespoň jedna fotografie je dostupná');
+
+            } catch (error) {
+                assert(false, `Chyba při načítání dat: ${error.message}`);
+            }
+
+            showSummary();
+        }
+
+        function testCalculations() {
+            document.getElementById('test-results').innerHTML = '';
+            testResults = { passed: 0, failed: 0, total: 0 };
+            log('🔢 Testování výpočtů...', 'info');
+
+            // Test 1: formatDateForLookup
+            const testDate = new Date('2000-06-15');
+            const formatted = formatDateForLookup(testDate);
+            assert(formatted === '2000-06-15', 'formatDateForLookup formátuje datum správně');
+
+            // Test 2: annualizeReturn
+            const totalReturn = 100; // 100% za 2 roky
+            const startDate = new Date('2000-01-01');
+            const endDate = new Date('2002-01-01');
+            const annualized = annualizeReturn(totalReturn, startDate, endDate);
+            assert(annualized > 0 && annualized < 100, 'Annualizovaný výnos je v rozumném rozsahu');
+            assert(isFinite(annualized), 'Annualizovaný výnos je konečné číslo');
+
+            // Test 3: formatPercent
+            assert(formatPercent(10.5) === '+10.50%', 'formatPercent formátuje kladné číslo');
+            assert(formatPercent(-5.25) === '-5.25%', 'formatPercent formátuje záporné číslo');
+            assert(formatPercent(0) === '+0.00%', 'formatPercent formátuje nulu');
+
+            // Test 4: Edge cases
+            const zeroYears = annualizeReturn(10, new Date('2000-01-01'), new Date('2000-01-01'));
+            assert(zeroYears === 0, 'Annualizace pro 0 let vrací 0');
+
+            showSummary();
+        }
+
+        async function countAvailablePhotos() {
+            let count = 0;
+            for (let i = 1; i <= 18; i++) {
+                const photoNumber = String(i).padStart(2, '0');
+                const photoPath = `ceo_photos/${photoNumber}.png`;
+                try {
+                    const response = await fetch(photoPath, { method: 'HEAD' });
+                    if (response.ok) count++;
+                } catch (e) {
+                    // Photo doesn't exist
+                }
+            }
+            return count;
+        }
+
+        function showSummary() {
+            const resultsDiv = document.getElementById('test-results');
+            const summary = document.createElement('div');
+            summary.className = `summary ${testResults.failed === 0 ? 'success' : 'error'}`;
+            summary.textContent = `📊 Celkem: ${testResults.total} | ✅ Úspěšné: ${testResults.passed} | ❌ Neúspěšné: ${testResults.failed}`;
+            resultsDiv.appendChild(summary);
+        }
+
+        async function runAllTests() {
+            document.getElementById('test-results').innerHTML = '';
+            log('🚀 Spouštění všech testů...', 'info');
+            
+            testCSVParsing();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testDataLoading();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            testCalculations();
+        }
+
+        // Načíst funkce z app.js pro testování
+        // Tyto funkce musí být dostupné globálně
+        // Pokud nejsou, testy je nemohou použít
+    </script>
+    
+    <!-- Načíst app.js pro testování funkcí -->
+    <script src="app.js"></script>
+    
+    <script>
+        // Počkat na načtení app.js a pak spustit základní testy
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                log('✅ Aplikace načtena. Můžete spustit testy.', 'info');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fyziognomic Invest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing-screen" class="landing-screen">
+            <h1>Fyziognomic Invest</h1>
+            <div class="landing-content">
+                <p class="intro-text">
+                    Některé fyziognomické vlastnosti vzhledu člověka mohou odrážet jeho kompetenci a charakter.
+                </p>
+                <p class="intro-text">
+                    Dokážete investicemi na základě vzhledu porazit akciové indexy?
+                </p>
+                <p class="intro-text challenge">
+                    Zkuste to!
+                </p>
+                <button class="btn btn-start" id="btn-start">Začít hru</button>
+            </div>
+        </div>
+
+        <header>
+            <h1>Fyziognomic Invest</h1>
+            <div class="progress">
+                <span id="current-ceo">0</span> / <span id="total-ceos">75</span>
+            </div>
+        </header>
+
+        <main id="game-screen" class="game-screen hidden">
+            <div class="card-container">
+                <div class="card" id="ceo-card">
+                    <div class="card-inner">
+                        <img id="ceo-photo" src="" alt="CEO Photo">
+                    </div>
+                    <div class="swipe-indicator left">SHORT</div>
+                    <div class="swipe-indicator right">INVEST</div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-short" id="btn-short">
+                    <span class="btn-icon">📉</span>
+                    SHORT
+                </button>
+                <button class="btn btn-invest" id="btn-invest">
+                    <span class="btn-icon">📈</span>
+                    INVEST
+                </button>
+            </div>
+
+            <div class="evaluate-container">
+                <button class="btn btn-evaluate" id="btn-evaluate">Ukončit</button>
+            </div>
+        </main>
+
+        <div id="results-screen" class="results-screen hidden">
+            <h2>Výsledky</h2>
+
+            <div class="result-summary">
+                <div class="result-card">
+                    <h3>Tvůj výnos</h3>
+                    <p class="result-value" id="user-return">+0%</p>
+                </div>
+                <div class="result-card">
+                    <h3>Index výnos</h3>
+                    <p class="result-value" id="index-return">+0%</p>
+                </div>
+                <div class="result-card highlight">
+                    <h3>Rozdíl</h3>
+                    <p class="result-value" id="difference">+0%</p>
+                </div>
+            </div>
+
+            <div class="result-details">
+                <h3>Tvoje rozhodnutí</h3>
+                <div id="decisions-list"></div>
+            </div>
+
+            <button class="btn btn-restart" id="btn-restart">Zkusit znovu</button>
+        </div>
+
+        <div id="loading-screen" class="loading-screen">
+            <div class="spinner"></div>
+            <p>Načítám historické ceny akcií...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
